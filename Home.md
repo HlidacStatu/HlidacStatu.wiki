@@ -1,5 +1,4 @@
 # HlidacStatu.cz
 
 
-
-* (Lokální instalace)[Lokáln%C3%AD-instalace-pro-vývoj]
+* (Lokální instalace)[Lokální instalace pro vývoj]
