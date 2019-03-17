@@ -1,0 +1,5 @@
+# HlidacStatu.cz
+
+
+
+* Lokální instalace
