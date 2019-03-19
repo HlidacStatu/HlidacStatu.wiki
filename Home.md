@@ -1,4 +1,4 @@
 # HlidacStatu.cz
 
-* [[Začínáme|Začínáme]]
-* [[Lokální instalace|Lokální instalace pro vývoj]]
+* [[Začínáme|1-Začínáme]]
+* [[Lokální instalace|2-Lokální instalace pro vývoj]]
