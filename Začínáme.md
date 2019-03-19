@@ -1,0 +1,1 @@
+Tento průvodce by vám měl pomoci začít a seznámit se s projektem Hlídače státu. Předpokladem je připravené lokální prostředí s nakonfigurovanými a běžícími službami. Příprava lokálního prostředí je popsána na stránce [Lokální instalace pro vývoj](Lokální-instalace-pro-vývoj)
