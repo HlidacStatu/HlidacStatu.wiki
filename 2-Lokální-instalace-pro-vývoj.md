@@ -21,17 +21,21 @@ Web a celý kód je provozován a otestován na níže uvedených technologiích
 
 ## Instalace
 
-TBD
+Popisuje kroky, které je nutné udělat pro instalaci všech systémů třetích stran, aby mohl být Hlídač státu spuštěn.
 
-### Lokální
+Požadované systémy je možné rozdělit do dvou skupin: ty, které musí být nainstalovány lokalné a ostatní. Lokálně na počítači či serveru musí být nainstalován .NET Framework a také služba IIS, ve které poběží Hlídač státu.
 
-TBD
+Ostatní systémy mohou být nainstalovaná buď lokálně, vzdáleně na jiném serveru a nebo spuštěny v dockeru.
+
+Pro lokální instalaci postupujte dle instalačního průvodce pro jednotlivé systémy. 
+
+Při instalaci MS SQL Serveru zadejte heslo pro uživatele `sa`, kterého můžete použít pro přístup z Hlídače státu (tento postup doporučujeme pouze při instalaci na lokálním počítači).
 
 ### V dockeru (Docker Desktop na Windows)
 
 _Microsoft SQL Server_, _Elastic_ a _Couchbase Server_ mohou být také spuštěny v dockeru bez nutnosti lokální instalace. Pro spuštění v dockeru je nutné mít v nastavení dockeru přiřazeno minimálně 8GB RAM. Doporučujeme také nasměrovat volumy jednotlivých instancí dockeru na pevné cesty na lokálním disku, aby data byla uložena a nebolo je nutné při každém spuštění opětovně importovat.
 
-#### Ruční puštění
+#### Ruční spuštění
 
 Jednotlivé servery je možné pustit v dockeru ručně pomocí následujících příkazů
 
