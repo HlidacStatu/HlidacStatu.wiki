@@ -67,36 +67,12 @@ docker run -d -p 8091-8094:8091-8094 -p 11210:11210 -v c:/Projects/HlidacStatu/d
 
 Případně je možné využít nástroje _Docker Compose_, který je součástí _Docker Desktop_ na Windows a spustit vše najednou. K tomu je potřeba mít uloženu konfiguraci pro spouštěné dockery v souboru `docker-compose.yml` a následně z příkazové řádky ve stejném adresáři zavolat příkaz `docker-compose up`.
 
-Definice souboru `docker-compose.yml` je:
+Definice souboru `docker-compose.yml` je uložena v základní složce projektu. Pro úspěšné spuštění kontajnerů je nutné vytvořit pojmenované svazky pro jednotlivé servery. Jejich vytvoření se provede následujícími příkazy:
 
 ```
-couchdb:
-    image: couchbase/server
-    ports:
-      - "8091-8094:8091-8094"
-      - "11210:11210"
-    volumes:
-      - "c:/Projects/HlidacStatu/data/couchdb:/opt/couchbase/var"
-mssql:
-    image: microsoft/mssql-server-linux:latest
-    ports:
-      - "1433:1433"
-    environment:
-      - ACCEPT_EULA=Y
-      - SA_PASSWORD=silneHeslo123
-    volumes:
-      - "c:/Projects/HlidacStatu/data/mssql:/var/opt/mssql"
-elastic:
-    image: elasticsearch:5.6
-    ports:
-      - "9200:9200"
-      - "9300:9300"
-    environment:
-      - discovery.type=single-node
-    volumes:
-      - "c:/Projects/HlidacStatu/data/elastic:/usr/share/elasticsearch/data"
+docker volume create --name=couchbase_data
+docker volume create --name=mssql_data
+docker volume create --name=elastic_data
 ```
 
-Po spuštění se nastartují 3 kontajnery pojmenovane `couchdb`, `mssql` a `elastic` a jejich adresáře s daty jsou mapované na složku `c:/Projects/HlidacStatu/data` ve které ma každý kontajner svojí vlastní složku s daty pojmenovanou stejně, jako je název kontajneru.
-
-Pokud chcete mít data uložena na jiné cestě, než je předdefinovaná `c:/Projects/HlidacStatu/data`, stačí v souboru `docker-copose.yml` tyto cesty změnit na jinou existující cestu.
+Po spuštění se nastartují 3 kontajnery pojmenovane `couchdb`, `mssql` a `elastic`. Datové složky jednotlivých serverů jsou namapovány na vytvořené svazky (_docker volume_), které zachovají jejich obsah i po ukončení spuštěných kontajnerů.
